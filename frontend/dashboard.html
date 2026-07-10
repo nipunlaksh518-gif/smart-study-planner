@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+            background: radial-gradient(circle at 0% 0%, #1a1e2e 0%, #0a0c10 100%);
+        }
+        /* --- SIDEBAR WORKSPACE NAVIGATION --- */
+        .sidebar {
+            width: 260px;
+            background: rgba(18, 22, 32, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1.5rem;
+            z-index: 100;
+        }
+        .sidebar-brand {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 3rem;
+        }
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: var(--radius-button);
+            transition: all 0.3s var(--transition-smooth);
+        }
+        .nav-item.active a, .nav-item a:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: inset 1px 1px 0px rgba(255,255,255,0.1);
+        }
+        /* --- MAIN DASHBOARD CANVAS CONTENT --- */
+        .main-canvas {
+            flex-grow: 1;
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+        }
+        .top-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+        .search-box-wrapper {
+            position: relative;
+            width: 350px;
+        }
+        .search-box-wrapper input {
+            width: 100%;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--glass-border);
+            padding: 10px 16px 10px 42px;
+            border-radius: 30px;
+            color: var(--text-main);
+            outline: none;
+        }
+        .search-box-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+        .profile-section-summary {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .profile-image-frame {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--accent-glow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            color: var(--text-main);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        /* --- GLASS WIDGET MESH CARDS --- */
+        .widgets-grid-mesh {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+        .premium-glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-premium);
+            padding: 1.8rem;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .widget-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        /* Pomodoro Simple UI layout elements */
+        .timer-countdown-display {
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 1rem 0;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 2px;
+        }
+        .timer-controls-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+    </style>
+</head>
+<body class="dark-theme">
+
+    <div class="dashboard-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-brain-circuit gradient-text" style="font-size: 1.6rem;"></i>
+                <span>Study<span class="gradient-text">Planner</span></span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="#"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#"><i class="fa-solid fa-list-check"></i> Tasks</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#"><i class="fa-solid fa-hourglass-half"></i> Pomodoro</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#"><i class="fa-solid fa-graduation-cap"></i> Modules</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-canvas">
+            
+            <header class="top-navbar">
+                <div class="search-box-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search parameters, modules, tasks...">
+                </div>
+                
+                <div class="profile-section-summary">
+                    <div class="profile-info-text" style="text-align: right;">
+                        <h4 style="font-size: 0.95rem; font-weight: 600;">Student Portal User</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">IT HND Student</p>
+                    </div>
+                    <div class="profile-image-frame">IT</div>
+                </div>
+            </header>
+
+            <section class="widgets-grid-mesh">
+                
+                <div class="premium-glass-card">
+                    <h3 class="widget-title"><i class="fa-solid fa-circle-check" style="color: #6366f1;"></i> Academic Task Overview</h3>
+                    <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                        <div>
+                            <span style="font-size: 1.8rem; font-weight: 700;">12</span>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Pending Modules</p>
+                        </div>
+                        <div>
+                            <span style="font-size: 1.8rem; font-weight: 700; color: #10b981;">24</span>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Tasks Completed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="premium-glass-card">
+                    <h3 class="widget-title"><i class="fa-solid fa-clock" style="color: #a855f7;"></i> Pomodoro Focus Block</h3>
+                    <div class="timer-countdown-display" id="pomodoro-timer-display">25:00</div>
+                    <div class="timer-controls-row">
+                        <button class="premium-btn btn-primary" onclick="togglePomodoroTimer()" style="padding: 8px 16px; font-size: 0.85rem;">
+                            <i class="fa-solid fa-play"></i> Start focus
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        // Simple client timer animation framework
+        let timerSeconds = 1500; 
+        let isTimerActive = false;
+        let timerIntervalRef = null;
+
+        function togglePomodoroTimer() {
+            const btnIcon = document.querySelector(".timer-controls-row i");
+            const btnText = document.querySelector(".timer-controls-row span");
+            
+            if (isTimerActive) {
+                clearInterval(timerIntervalRef);
+                isTimerActive = false;
+                document.querySelector(".timer-controls-row button").innerHTML = '<i class="fa-solid fa-play"></i> Start focus';
+            } else {
+                isTimerActive = true;
+                document.querySelector(".timer-controls-row button").innerHTML = '<i class="fa-solid fa-pause"></i> Pause focus';
+                
+                timerIntervalRef = setInterval(() => {
+                    if (timerSeconds <= 0) {
+                        clearInterval(timerIntervalRef);
+                        alert("Focus interval complete! Take a break.");
+                        timerSeconds = 1500;
+                        isTimerActive = false;
+                        document.querySelector(".timer-controls-row button").innerHTML = '<i class="fa-solid fa-play"></i> Start focus';
+                    } else {
+                        timerSeconds--;
+                    }
+                    
+                    const displayMins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+                    const displaySecs = (timerSeconds % 60).toString().padStart(2, '0');
+                    document.getElementById("pomodoro-timer-display").innerText = `${displayMins}:${displaySecs}`;
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>

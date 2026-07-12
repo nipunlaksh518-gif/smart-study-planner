@@ -61,12 +61,12 @@
             margin-bottom: 3rem;
         }
 
-  .gradient-text {
-    background: var(--accent-glow);
-    -webkit-background-clip: text;
-    background-clip: text; /* 💡 Add this line to clear the warning */
-    -webkit-text-fill-color: transparent;
-}
+        .gradient-text {
+            background: var(--accent-glow);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
         .nav-menu {
             list-style: none;
@@ -381,363 +381,202 @@
                         </div>
                     </div>
 
+                    <!-- VISUAL GRAPH METRICS CHARTS ROW -->
+                    <div class="premium-glass-card" style="grid-column: span 2;">
+                        <h3 class="widget-title"><i class="fa-solid fa-chart-column" style="color: #6366f1;"></i> Weekly Focus Analytics</h3>
+                        <div style="position: relative; width: 100%; height: 220px;">
+                            <canvas id="weeklyFocusChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="premium-glass-card">
+                        <h3 class="widget-title"><i class="fa-solid fa-chart-pie" style="color: #a855f7;"></i> Pipeline Overview</h3>
+                        <div style="position: relative; width: 100%; height: 220px; display: flex; justify-content: center;">
+                            <canvas id="projectDistributionChart"></canvas>
+                        </div>
+                    </div>
+
                 </section>
             </div>
 
             <!-- ========================================== -->
             <!-- VIEW 2: FULL TASKS MANAGER MANAGEMENT PANEL-->
             <!-- ========================================== -->
-<!-- ========================================== -->
-<!-- VIEW 2: FULL TASKS MANAGER MANAGEMENT PANEL-->
-<!-- ========================================== -->
-<div id="view-tasks" class="app-view" style="display: none;">
-    <div class="premium-glass-card" style="margin-bottom: 24px;">
-        <h3 class="widget-title"><i class="fa-solid fa-list-check" style="color: #6366f1;"></i> Academic Backlog & Tasks Panel</h3>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">Multi-priority workflow management board for development pipelines and assessments.</p>
-        
-        <!-- KANBAN COLUMNS CONTAINER -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: start;">
-            
-            <!-- COLUMN 1: TO-DO BACKLOG -->
-            <div style="background: rgba(0,0,0,0.15); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.2rem;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; border-left: 3px solid #ef4444; padding-left: 10px;">
-                    <h4 style="font-size: 0.95rem; font-weight: 600; color: var(--text-main);">To-Do Backlog</h4>
-                    <span style="font-size: 0.75rem; background: rgba(239,68,68,0.15); color: #f87171; padding: 2px 8px; border-radius: 10px; font-weight: 600;">2</span>
-                </div>
-                
-                <div style="display: flex; flex-direction: column; gap: 12px;">
-                    <!-- Task Item A -->
-                    <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; cursor: pointer;">
-                        <h5 style="font-size: 0.85rem; margin-bottom: 8px; font-weight: 600;">Review past examination structures for IT fundamentals</h5>
-                        <span style="font-size: 0.7rem; color: #ef4444; background: rgba(239,68,68,0.1); padding: 2px 6px; border-radius: 4px; font-weight: 500;">High Priority</span>
-                    </div>
-                    <!-- Task Item B -->
-                    <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; cursor: pointer;">
-                        <h5 style="font-size: 0.85rem; margin-bottom: 8px; font-weight: 600;">Translate SRT subtitle files for video localized episodes</h5>
-                        <span style="font-size: 0.7rem; color: #9ca3af; background: rgba(156,163,175,0.1); padding: 2px 6px; border-radius: 4px; font-weight: 500;">Backlog</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- COLUMN 2: IN PROGRESS -->
-            <div style="background: rgba(0,0,0,0.15); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.2rem;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; border-left: 3px solid #f59e0b; padding-left: 10px;">
-                    <h4 style="font-size: 0.95rem; font-weight: 600; color: var(--text-main);">In Progress</h4>
-                    <span style="font-size: 0.75rem; background: rgba(245,158,11,0.15); color: #fbbf24; padding: 2px 8px; border-radius: 10px; font-weight: 600;">2</span>
-                </div>
-                
-                <div style="display: flex; flex-direction: column; gap: 12px;">
-                    <!-- Task Item A -->
-                    <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; cursor: pointer;">
-                        <h5 style="font-size: 0.85rem; margin-bottom: 8px; font-weight: 600;">Configure Google Maps API for Recycling Tracker</h5>
-                        <span style="font-size: 0.7rem; color: #f59e0b; background: rgba(245,158,11,0.1); padding: 2px 6px; border-radius: 4px; font-weight: 500;">Core Dev</span>
-                    </div>
-                    <!-- Task Item B -->
-                    <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; cursor: pointer;">
-                        <h5 style="font-size: 0.85rem; margin-bottom: 8px; font-weight: 600;">Test n8n workflow integration hooks for media channels</h5>
-                        <span style="font-size: 0.7rem; color: #a855f7; background: rgba(168,85,247,0.1); padding: 2px 6px; border-radius: 4px; font-weight: 500;">Automation</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- COLUMN 3: COMPLETED -->
-            <div style="background: rgba(0,0,0,0.15); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.2rem;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; border-left: 3px solid #10b981; padding-left: 10px;">
-                    <h4 style="font-size: 0.95rem; font-weight: 600; color: var(--text-main);">Completed</h4>
-                    <span style="font-size: 0.75rem; background: rgba(16,185,129,0.15); color: #34d399; padding: 2px 8px; border-radius: 10px; font-weight: 600;">1</span>
-                </div>
-                
-                <div style="display: flex; flex-direction: column; gap: 12px;">
-                    <!-- Task Item A -->
-                    <div style="background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.03); padding: 1rem; border-radius: 8px; opacity: 0.6;">
-                        <h5 style="font-size: 0.85rem; margin-bottom: 8px; font-weight: 600; text-decoration: line-through;">Draft database schema for Hiking Finder platform</h5>
-                        <span style="font-size: 0.7rem; color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 6px; border-radius: 4px; font-weight: 500;">Verified</span>
+            <div id="view-tasks" class="app-view" style="display: none;">
+                <div class="premium-glass-card" style="margin-bottom: 24px;">
+                    <h3 class="widget-title"><i class="fa-solid fa-list-check" style="color: #6366f1;"></i> Academic Backlog & Tasks Panel</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">Multi-priority workflow management board for development pipelines and assessments.</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: start;">
+                        <!-- COLUMN 1 -->
+                        <div style="background: rgba(0,0,0,0.15); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.2rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; border-left: 3px solid #ef4444; padding-left: 10px;">
+                                <h4 style="font-size: 0.95rem; font-weight: 600;">To-Do Backlog</h4>
+                                <span style="font-size: 0.75rem; background: rgba(239,68,68,0.15); color: #f87171; padding: 2px 8px; border-radius: 10px; font-weight: 600;">2</span>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px;">
+                                    <h5 style="font-size: 0.85rem; margin-bottom: 8px;">Review past examination structures for IT fundamentals</h5>
+                                    <span style="font-size: 0.7rem; color: #ef4444; background: rgba(239,68,68,0.1); padding: 2px 6px; border-radius: 4px;">High Priority</span>
+                                </div>
+                                <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px;">
+                                    <h5 style="font-size: 0.85rem; margin-bottom: 8px;">Translate SRT subtitle files for video localized episodes</h5>
+                                    <span style="font-size: 0.7rem; color: #9ca3af; background: rgba(156,163,175,0.1); padding: 2px 6px; border-radius: 4px;">Backlog</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- COLUMN 2 -->
+                        <div style="background: rgba(0,0,0,0.15); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.2rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; border-left: 3px solid #f59e0b; padding-left: 10px;">
+                                <h4 style="font-size: 0.95rem; font-weight: 600;">In Progress</h4>
+                                <span style="font-size: 0.75rem; background: rgba(245,158,11,0.15); color: #fbbf24; padding: 2px 8px; border-radius: 10px; font-weight: 600;">2</span>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px;">
+                                    <h5 style="font-size: 0.85rem; margin-bottom: 8px;">Configure Google Maps API for Recycling Tracker</h5>
+                                    <span style="font-size: 0.7rem; color: #f59e0b; background: rgba(245,158,11,0.1); padding: 2px 6px; border-radius: 4px;">Core Dev</span>
+                                </div>
+                                <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px;">
+                                    <h5 style="font-size: 0.85rem; margin-bottom: 8px;">Test n8n workflow integration hooks for media channels</h5>
+                                    <span style="font-size: 0.7rem; color: #a855f7; background: rgba(168,85,247,0.1); padding: 2px 6px; border-radius: 4px;">Automation</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- COLUMN 3 -->
+                        <div style="background: rgba(0,0,0,0.15); border: 1px solid var(--glass-border); border-radius: 12px; padding: 1.2rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; border-left: 3px solid #10b981; padding-left: 10px;">
+                                <h4 style="font-size: 0.95rem; font-weight: 600;">Completed</h4>
+                                <span style="font-size: 0.75rem; background: rgba(16,185,129,0.15); color: #34d399; padding: 2px 8px; border-radius: 10px; font-weight: 600;">1</span>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <div style="background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.03); padding: 1rem; border-radius: 8px; opacity: 0.6;">
+                                    <h5 style="font-size: 0.85rem; margin-bottom: 8px; text-decoration: line-through;">Draft database schema for Hiking Finder platform</h5>
+                                    <span style="font-size: 0.7rem; color: #10b981; background: rgba(16,185,129,0.1); padding: 2px 6px; border-radius: 4px;">Verified</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-
-        </div>
-    </div>
-</div>
 
             <!-- ========================================== -->
-  <!-- ========================================== -->
-<!-- VIEW 3: DEDICATED POMODORO WORKSPACE       -->
-<!-- ========================================== -->
-<div id="view-pomodoro" class="app-view" style="display: none;">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start;">
-        
-        <!-- CENTRAL TIME ENGINE CANVAS -->
-        <div class="premium-glass-card" style="text-align: center; padding: 3rem 2rem;">
-            <h3 class="widget-title" style="justify-content: center; margin-bottom: 2rem;">
-                <i class="fa-solid fa-hourglass-half" style="color: #a855f7;"></i> Focus Sanctuary
-            </h3>
-            
-            <!-- Visual Glass Circular Border Effect -->
-            <div style="width: 220px; height: 220px; border-radius: 50%; border: 4px solid var(--glass-border); border-top-color: #a855f7; margin: 0 auto 2rem auto; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(0,0,0,0.15); box-shadow: 0 0 30px rgba(168,85,247,0.05);">
-                <div style="font-size: 3.5rem; font-weight: 700; letter-spacing: 1px; font-variant-numeric: tabular-nums;" id="workspace-timer-display">25:00</div>
-                <span style="font-size: 0.75rem; color: #a855f7; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-top: 4px;">Deep Work Block</span>
-            </div>
-
-            <!-- Enhanced Control Matrix -->
-            <div style="display: flex; justify-content: center; gap: 14px;">
-                <button class="premium-btn btn-primary" onclick="togglePomodoroTimer()" style="padding: 10px 24px; font-size: 0.9rem; min-width: 140px;">
-                    <i class="fa-solid fa-play"></i> Start Interval
-                </button>
-                <button class="premium-btn" onclick="resetWorkspaceTimer()" style="padding: 10px 18px; font-size: 0.9rem;">
-                    <i class="fa-solid fa-arrow-rotate-left"></i> Reset
-                </button>
-            </div>
-        </div>
-
-        <!-- WORKSPACE FOCUS METRICS & ANALYTICS -->
-        <div class="premium-glass-card">
-            <h3 class="widget-title"><i class="fa-solid fa-chart-line" style="color: #a855f7;"></i> Focus Performance Metrics</h3>
-            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Real-time tracking analytics for running study configurations.</p>
-            
-            <div style="display: flex; flex-direction: column; gap: 14px;">
-                <!-- Metric Row 1 -->
-                <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.04); padding: 12px 16px; border-radius: 8px;">
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <i class="fa-solid fa-fire" style="color: #f59e0b; font-size: 1.1rem;"></i>
-                        <span style="font-size: 0.9rem;">Daily Streak Matrix</span>
+            <!-- VIEW 3: DEDICATED POMODORO WORKSPACE       -->
+            <!-- ========================================== -->
+            <div id="view-pomodoro" class="app-view" style="display: none;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start;">
+                    <div class="premium-glass-card" style="text-align: center; padding: 3rem 2rem;">
+                        <h3 class="widget-title" style="justify-content: center; margin-bottom: 2rem;">
+                            <i class="fa-solid fa-hourglass-half" style="color: #a855f7;"></i> Focus Sanctuary
+                        </h3>
+                        <div style="width: 220px; height: 220px; border-radius: 50%; border: 4px solid var(--glass-border); border-top-color: #a855f7; margin: 0 auto 2rem auto; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(0,0,0,0.15);">
+                            <div style="font-size: 3.5rem; font-weight: 700; font-variant-numeric: tabular-nums;" id="workspace-timer-display">25:00</div>
+                            <span style="font-size: 0.75rem; color: #a855f7; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-top: 4px;">Deep Work Block</span>
+                        </div>
+                        <div style="display: flex; justify-content: center; gap: 14px;">
+                            <button class="premium-btn btn-primary" onclick="togglePomodoroTimer()" style="padding: 10px 24px; font-size: 0.9rem; min-width: 140px;">
+                                <i class="fa-solid fa-play"></i> Start Interval
+                            </button>
+                            <button class="premium-btn" onclick="resetWorkspaceTimer()" style="padding: 10px 18px; font-size: 0.9rem;">
+                                <i class="fa-solid fa-arrow-rotate-left"></i> Reset
+                            </button>
+                        </div>
                     </div>
-                    <span style="font-weight: 700; color: #f59e0b; font-size: 0.95rem;">4 Days Active</span>
-                </div>
 
-                <!-- Metric Row 2 -->
-                <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.04); padding: 12px 16px; border-radius: 8px;">
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <i class="fa-solid fa-brain" style="color: #a855f7; font-size: 1.1rem;"></i>
-                        <span style="font-size: 0.9rem;">Total Completed Blocks</span>
+                    <div class="premium-glass-card">
+                        <h3 class="widget-title"><i class="fa-solid fa-chart-line" style="color: #a855f7;"></i> Focus Performance Metrics</h3>
+                        <div style="display: flex; flex-direction: column; gap: 14px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.04); padding: 12px 16px; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; gap: 12px;"><i class="fa-solid fa-fire" style="color: #f59e0b;"></i><span>Daily Streak Matrix</span></div>
+                                <span style="font-weight: 700; color: #f59e0b;">4 Days Active</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.04); padding: 12px 16px; border-radius: 8px;">
+                                <div style="display: flex; align-items: center; gap: 12px;"><i class="fa-solid fa-brain" style="color: #a855f7;"></i><span>Total Completed Blocks</span></div>
+                                <span style="font-weight: 700;">12 Sessions</span>
+                            </div>
+                        </div>
                     </div>
-                    <span style="font-weight: 700; color: var(--text-main); font-size: 0.95rem;">12 Sessions</span>
-                </div>
-
-                <!-- Metric Row 3 -->
-                <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.04); padding: 12px 16px; border-radius: 8px;">
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <i class="fa-solid fa-mug-hot" style="color: #10b981; font-size: 1.1rem;"></i>
-                        <span style="font-size: 0.9rem;">Target Break Allocation</span>
-                    </div>
-                    <span style="font-weight: 500; color: #10b981; font-size: 0.85rem;">5 Min Intervals</span>
                 </div>
             </div>
-        </div>
-
-    </div>
-</div>
 
             <!-- ========================================== -->
             <!-- VIEW 4: MASTER PROJECTS REPOSITORY          -->
             <!-- ========================================== -->
-<!-- ========================================== -->
-<!-- VIEW 4: MASTER PROJECTS REPOSITORY          -->
-<!-- ========================================== -->
-<div id="view-projects" class="app-view" style="display: none;">
-    <div class="premium-glass-card" style="margin-bottom: 24px;">
-        <h3 class="widget-title"><i class="fa-solid fa-diagram-project" style="color: #10b981;"></i> Software Engineering Projects</h3>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">Tracking deployment clusters, architecture versions, and data schemes across development platforms.</p>
-        
-        <!-- DETAILED REPO ENTRIES -->
-        <div style="display: flex; flex-direction: column; gap: 20px;">
-            
-            <!-- PROJECT ARCHITECTURE CARD 1 -->
-            <div style="background: rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.05); padding: 1.5rem; border-radius: 12px;">
-                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; flex-wrap: wrap; gap: 10px;">
-                    <div>
-                        <h4 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 4px;">Waste Tracking Platform Stack</h4>
-                        <span style="font-size: 0.8rem; color: #a855f7; font-weight: 500; background: rgba(168,85,247,0.1); padding: 2px 8px; border-radius: 4px;">Deployment Tier: Staging</span>
-                    </div>
-                    <div style="text-align: right;">
-                        <span style="font-size: 0.85rem; color: #10b981; font-weight: 600; background: rgba(16,185,129,0.1); padding: 4px 10px; border-radius: 20px;">Live Integration Sync</span>
-                    </div>
-                </div>
-                
-                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;">
-                    Configuring data schemas and coordinating mapping variables to map regional collection coordinates with optimal routing.
-                </p>
-
-                <!-- PIPELINE BLOCKS -->
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1rem;">
-                    <div style="background: rgba(0,0,0,0.15); padding: 10px; border-radius: 6px; font-size: 0.8rem;">
-                        <span style="color: var(--text-muted); display: block; margin-bottom: 2px;">Database Structure</span>
-                        <code style="color: #3b82f6; font-family: monospace;">MySQL InnoDB / Relational Matrix</code>
-                    </div>
-                    <div style="background: rgba(0,0,0,0.15); padding: 10px; border-radius: 6px; font-size: 0.8rem;">
-                        <span style="color: var(--text-muted); display: block; margin-bottom: 2px;">Map Services Engine</span>
-                        <code style="color: #fbbf24; font-family: monospace;">Google Maps Javascript API Ready</code>
-                    </div>
-                    <div style="background: rgba(0,0,0,0.15); padding: 10px; border-radius: 6px; font-size: 0.8rem;">
-                        <span style="color: var(--text-muted); display: block; margin-bottom: 2px;">Base Framework</span>
-                        <code style="color: #6366f1; font-family: monospace;">WordPress Custom Core Layer</code>
+            <div id="view-projects" class="app-view" style="display: none;">
+                <div class="premium-glass-card" style="margin-bottom: 24px;">
+                    <h3 class="widget-title"><i class="fa-solid fa-diagram-project" style="color: #10b981;"></i> Software Engineering Projects</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">Tracking deployment clusters, architecture versions, and data schemes across development platforms.</p>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div style="background: rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.05); padding: 1.5rem; border-radius: 12px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                                <div>
+                                    <h4 style="font-size: 1.1rem; font-weight: 600;">Waste Tracking Platform Stack</h4>
+                                    <span style="font-size: 0.8rem; color: #a855f7;">Deployment Tier: Staging</span>
+                                </div>
+                                <span style="font-size: 0.85rem; color: #10b981; background: rgba(16,185,129,0.1); padding: 4px 10px; border-radius: 20px;">Live Integration Sync</span>
+                            </div>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;">Configuring data schemas and coordinating mapping variables to map regional collection coordinates with optimal routing.</p>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1rem;">
+                                <div style="background: rgba(0,0,0,0.15); padding: 10px; border-radius: 6px; font-size: 0.8rem;"><span style="color: var(--text-muted); display: block;">Database Structure</span><code style="color: #3b82f6;">MySQL InnoDB</code></div>
+                                <div style="background: rgba(0,0,0,0.15); padding: 10px; border-radius: 6px; font-size: 0.8rem;"><span style="color: var(--text-muted); display: block;">Map Services Engine</span><code style="color: #fbbf24;">Google Maps API</code></div>
+                                <div style="background: rgba(0,0,0,0.15); padding: 10px; border-radius: 6px; font-size: 0.8rem;"><span style="color: var(--text-muted); display: block;">Base Framework</span><code style="color: #6366f1;">WordPress Core</code></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <!-- PROJECT ARCHITECTURE CARD 2 -->
-            <div style="background: rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.05); padding: 1.5rem; border-radius: 12px;">
-                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem; flex-wrap: wrap; gap: 10px;">
-                    <div>
-                        <h4 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 4px;">Tourism Hiking Finder Engine</h4>
-                        <span style="font-size: 0.8rem; color: #f59e0b; font-weight: 500; background: rgba(245,158,11,0.1); padding: 2px 8px; border-radius: 4px;">Deployment Tier: Concept Alpha</span>
-                    </div>
-                    <div style="text-align: right;">
-                        <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 20px;">Design Lock</span>
-                    </div>
-                </div>
-                
-                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;">
-                    Constructing custom UI panels and localized path parameters for tracking hiking waypoints across nature trail points of interest.
-                </p>
-
-                <!-- PIPELINE BLOCKS -->
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1rem;">
-                    <div style="background: rgba(0,0,0,0.15); padding: 10px; border-radius: 6px; font-size: 0.8rem;">
-                        <span style="color: var(--text-muted); display: block; margin-bottom: 2px;">Interface Stack</span>
-                        <code style="color: #e2e8f0; font-family: monospace;">HTML5 Standard / Core CSS Modules</code>
-                    </div>
-                    <div style="background: rgba(0,0,0,0.15); padding: 10px; border-radius: 6px; font-size: 0.8rem;">
-                        <span style="color: var(--text-muted); display: block; margin-bottom: 2px;">Data Query Mechanism</span>
-                        <code style="color: #6366f1; font-family: monospace;">Vanilla JS / Structural Filters</code>
-                    </div>
-                    <div style="background: rgba(0,0,0,0.15); padding: 10px; border-radius: 6px; font-size: 0.8rem;">
-                        <span style="color: var(--text-muted); display: block; margin-bottom: 2px;">Content Manager</span>
-                        <cite style="display: none;"></cite>
-                        <code style="color: #22c55e; font-family: monospace;">WordPress Loop Templates</code>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
 
             <!-- ========================================== -->
             <!-- VIEW 5: MODULES & SYLLABUS MATRIX          -->
             <!-- ========================================== -->
             <div id="view-modules" class="app-view" style="display: none;">
-    <div class="premium-glass-card" style="margin-bottom: 24px;">
-        <h3 class="widget-title"><i class="fa-solid fa-graduation-cap" style="color: #f59e0b;"></i> Academic Modules Registry</h3>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Current course structures, lecture benchmarks, and evaluation tracking.</p>
-        
-        <!-- MODULE CARDS GRID -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-            
-            <!-- MODULE 1 -->
-            <div style="background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.05); padding: 1.2rem; border-radius: 12px;">
-                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-                    <span style="font-size: 0.75rem; color: #f59e0b; font-weight: 600; background: rgba(245,158,11,0.1); padding: 2px 8px; border-radius: 10px;">Year 1 / Term 2</span>
-                    <span style="font-size: 0.8rem; color: var(--text-muted);">4 Credits</span>
-                </div>
-                <h4 style="font-size: 1rem; margin-bottom: 6px;">Web Application Development</h4>
-                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">Core stack architectures, DOM manipulation, and dynamic layouts.</p>
-                <div style="font-size: 0.8rem; display: flex; flex-direction: column; gap: 4px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 8px;">
-                    <span style="color: #10b981;"><i class="fa-regular fa-circle-check"></i> Continuous Assessment (65%)</span>
-                    <span style="color: var(--text-muted);"><i class="fa-regular fa-circle"></i> Final Exam Framework</span>
+                <div class="premium-glass-card" style="margin-bottom: 24px;">
+                    <h3 class="widget-title"><i class="fa-solid fa-graduation-cap" style="color: #f59e0b;"></i> Academic Modules Registry</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Current course structures, lecture benchmarks, and evaluation tracking.</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                        <div style="background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.05); padding: 1.2rem; border-radius: 12px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span style="font-size: 0.75rem; color: #f59e0b; background: rgba(245,158,11,0.1); padding: 2px 8px; border-radius: 10px;">Year 1 / Term 2</span>
+                                <span style="font-size: 0.8rem; color: var(--text-muted);">4 Credits</span>
+                            </div>
+                            <h4 style="font-size: 1rem; margin-bottom: 6px;">Web Application Development</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">Core stack architectures, DOM manipulation, and dynamic layouts.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-
-            <!-- MODULE 2 -->
-            <div style="background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.05); padding: 1.2rem; border-radius: 12px;">
-                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
-                    <span style="font-size: 0.75rem; color: #3b82f6; font-weight: 600; background: rgba(59,130,246,0.1); padding: 2px 8px; border-radius: 10px;">Year 1 / Term 2</span>
-                    <span style="font-size: 0.8rem; color: var(--text-muted);">4 Credits</span>
-                </div>
-                <h4 style="font-size: 1rem; margin-bottom: 6px;">Database Management Systems</h4>
-                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">Relational structures, normalization, complex joins, and security configurations.</p>
-                <div style="font-size: 0.8rem; display: flex; flex-direction: column; gap: 4px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 8px;">
-                    <span style="color: #10b981;"><i class="fa-regular fa-circle-check"></i> Schema Proposal Design</span>
-                    <span style="color: var(--text-muted);"><i class="fa-regular fa-circle"></i> SQL Performance Structures Exam</span>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
 
             <!-- ========================================== -->
             <!-- VIEW 6: APPLICATION SETTINGS PREFERENCES  -->
             <!-- ========================================== -->
-<div id="view-settings" class="app-view" style="display: none;">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: start;">
-        
-        <!-- SYSTEM PREFERENCES & CONTROLS -->
-        <div class="premium-glass-card">
-            <h3 class="widget-title"><i class="fa-solid fa-sliders" style="color: #6b7280;"></i> Customization Hub</h3>
-            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Configure application customization fields and accent themes.</p>
-            
-            <div style="display: flex; flex-direction: column; gap: 16px;">
-                <!-- Theme Option -->
-                <div>
-                    <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--text-main);">UI Interface Glow Variant</label>
-                    <select style="width: 100%; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); padding: 10px; border-radius: var(--radius-button); color: var(--text-main); outline: none; font-size: 0.9rem;">
-                        <option value="cosmic-indigo">Cosmic Indigo Neon (Default)</option>
-                        <option value="emerald-cyber">Emerald Mint Architecture</option>
-                        <option value="monochrome-dark">High-Contrast Deep Charcoal</option>
-                    </select>
-                </div>
-
-                <!-- Toggle Row 1 -->
-                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 14px;">
-                    <div>
-                        <span style="font-size: 0.9rem; display: block;">Glass Frosted Blur Effect</span>
-                        <span style="font-size: 0.75rem; color: var(--text-muted);">Toggles hardware-accelerated background blur textures.</span>
+            <div id="view-settings" class="app-view" style="display: none;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: start;">
+                    <div class="premium-glass-card">
+                        <h3 class="widget-title"><i class="fa-solid fa-sliders" style="color: #6b7280;"></i> Customization Hub</h3>
+                        <div style="display: flex; flex-direction: column; gap: 16px;">
+                            <div>
+                                <label style="display: block; font-size: 0.85rem; margin-bottom: 8px;">UI Interface Glow Variant</label>
+                                <select style="width: 100%; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); padding: 10px; border-radius: var(--radius-button); color: var(--text-main); outline: none;">
+                                    <option>Cosmic Indigo Neon (Default)</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
-                    <input type="checkbox" checked style="width: 40px; height: 20px; cursor: pointer; accent-color: #6366f1;">
-                </div>
-
-                <!-- Toggle Row 2 -->
-                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 14px;">
-                    <div>
-                        <span style="font-size: 0.9rem; display: block;">Audio Alarm Sound Chimes</span>
-                        <span style="font-size: 0.75rem; color: var(--text-muted);">Triggers notification alerts when a focus countdown ends.</span>
-                    </div>
-                    <input type="checkbox" checked style="width: 40px; height: 20px; cursor: pointer; accent-color: #a855f7;">
                 </div>
             </div>
-        </div>
-
-        <!-- STORAGE & INTEGRATION PIPELINES -->
-        <div class="premium-glass-card">
-            <h3 class="widget-title"><i class="fa-solid fa-server" style="color: #6b7280;"></i> Database & Sync Matrix</h3>
-            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Manage underlying local arrays and connected cloud pipelines.</p>
-            
-            <div style="display: flex; flex-direction: column; gap: 14px;">
-                <div style="background: rgba(0,0,0,0.15); border: 1px solid var(--glass-border); padding: 12px; border-radius: 8px; font-size: 0.8rem;">
-                    <span style="color: var(--text-muted); display: block; margin-bottom: 4px;">Connected Repository Target</span>
-                    <code style="color: #818cf8; font-family: monospace; font-weight: 600;">origin/main (GitHub Cloud Platform)</code>
-                </div>
-
-                <div style="background: rgba(0,0,0,0.15); border: 1px solid var(--glass-border); padding: 12px; border-radius: 8px; font-size: 0.8rem;">
-                    <span style="color: var(--text-muted); display: block; margin-bottom: 4px;">Local Storage Array Status</span>
-                    <span style="color: #10b981; font-weight: 600;"><i class="fa-solid fa-circle" style="font-size: 0.6rem; vertical-align: middle; margin-right: 4px;"></i> Array Operational (Active)</span>
-                </div>
-
-                <div style="display: flex; gap: 10px; margin-top: 6px;">
-                    <button class="premium-btn" style="flex: 1; font-size: 0.8rem; padding: 10px;" onclick="alert('Local system cache cleared.')">
-                        <i class="fa-solid fa-trash-can"></i> Clear Cache
-                    </button>
-                    <button class="premium-btn btn-primary" style="flex: 1; font-size: 0.8rem; padding: 10px;" onclick="alert('Configuration variables saved successfully.')">
-                        <i class="fa-solid fa-floppy-disk"></i> Save Variables
-                    </button>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</div>
 
         </main>
     </div>
 
     <!-- Wire up structural scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/api.js"></script>
     <script>
         // ========================================================
         // 1. POMODORO TIMER ENGINE
         // ========================================================
-       let timerSeconds = 1500; 
+        let timerSeconds = 1500; 
         let isTimerActive = false;
         let timerIntervalRef = null;
 
@@ -745,7 +584,6 @@
             if (isTimerActive) {
                 clearInterval(timerIntervalRef);
                 isTimerActive = false;
-                // Update button texts on both layouts dynamically
                 document.querySelectorAll(".timer-controls-row button, .app-view button[onclick='togglePomodoroTimer()']").forEach(btn => {
                     btn.innerHTML = '<i class="fa-solid fa-play"></i> Start focus';
                 });
@@ -771,7 +609,6 @@
                     const displayMins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
                     const displaySecs = (timerSeconds % 60).toString().padStart(2, '0');
                     
-                    // 💡 Mirror the countdown state change across both structural DOM views instantly
                     const widgetDisplay = document.getElementById("pomodoro-timer-display");
                     const workspaceDisplay = document.getElementById("workspace-timer-display");
                     
@@ -785,17 +622,15 @@
             clearInterval(timerIntervalRef);
             isTimerActive = false;
             timerSeconds = 1500;
-            
             const widgetDisplay = document.getElementById("pomodoro-timer-display");
             const workspaceDisplay = document.getElementById("workspace-timer-display");
-            
             if (widgetDisplay) widgetDisplay.innerText = "25:00";
             if (workspaceDisplay) workspaceDisplay.innerText = "25:00";
-            
             document.querySelectorAll(".timer-controls-row button, .app-view button[onclick='togglePomodoroTimer()']").forEach(btn => {
                 btn.innerHTML = '<i class="fa-solid fa-play"></i> Start focus';
             });
         }
+
         // ========================================================
         // 2. DYNAMIC ACADEMIC TASK ENGINE
         // ========================================================
@@ -808,35 +643,24 @@
         function renderAcademicTasks() {
             const taskListContainer = document.getElementById("academic-tasks-list");
             if (!taskListContainer) return;
-            
             taskListContainer.innerHTML = ""; 
 
             if (academicTasks.length === 0) {
-                taskListContainer.innerHTML = `<li style="color: var(--text-muted); font-size: 0.85rem; text-align: center; margin-top: 1rem;">No tasks assigned. Add one above!</li>`;
+                taskListContainer.innerHTML = `<li style="color: var(--text-muted); font-size: 0.85rem; text-align: center; margin-top: 1rem;">No tasks assigned.</li>`;
                 return;
             }
 
             academicTasks.forEach(task => {
                 const taskItem = document.createElement("li");
-                taskItem.style.cssText = `
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    background: rgba(255, 255, 255, 0.02);
-                    border: 1px solid rgba(255, 255, 255, 0.05);
-                    padding: 10px 14px;
-                    border-radius: 8px;
-                    transition: all 0.2s ease;
-                `;
-
+                taskItem.style.cssText = `display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); padding: 10px 14px; border-radius: 8px;`;
                 taskItem.innerHTML = `
                     <div style="display: flex; align-items: center; gap: 10px; cursor: pointer;" onclick="toggleTaskCompletion(${task.id})">
-                        <i class="${task.completed ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle'}" style="color: ${task.completed ? '#10b981' : 'var(--text-muted)'}; font-size: 1.1rem;"></i>
-                        <span style="font-size: 0.9rem; text-decoration: ${task.completed ? 'line-through' : 'none'}; color: ${task.completed ? 'var(--text-muted)' : 'var(--text-main)'}; transition: all 0.2s;">
+                        <i class="${task.completed ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle'}" style="color: ${task.completed ? '#10b981' : 'var(--text-muted)'};"></i>
+                        <span style="font-size: 0.9rem; text-decoration: ${task.completed ? 'line-through' : 'none'}; color: ${task.completed ? 'var(--text-muted)' : 'var(--text-main)'};">
                             ${task.title}
                         </span>
                     </div>
-                    <i class="fa-solid fa-trash-can" onclick="deleteAcademicTask(${task.id})" style="color: #ef4444; cursor: pointer; opacity: 0.6; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.6'"></i>
+                    <i class="fa-solid fa-trash-can" onclick="deleteAcademicTask(${task.id})" style="color: #ef4444; cursor: pointer;"></i>
                 `;
                 taskListContainer.appendChild(taskItem);
             });
@@ -845,28 +669,15 @@
         function addNewAcademicTask() {
             const taskInput = document.getElementById("task-input");
             if (!taskInput) return;
-            
             const taskTitle = taskInput.value.trim();
             if (!taskTitle) return;
-
-            const newTask = {
-                id: Date.now(),
-                title: taskTitle,
-                completed: false
-            };
-
-            academicTasks.unshift(newTask);
+            academicTasks.unshift({ id: Date.now(), title: taskTitle, completed: false });
             taskInput.value = "";
             renderAcademicTasks();
         }
 
         function toggleTaskCompletion(taskId) {
-            academicTasks = academicTasks.map(task => {
-                if (task.id === taskId) {
-                    return { ...task, completed: !task.completed };
-                }
-                return task;
-            });
+            academicTasks = academicTasks.map(task => task.id === taskId ? { ...task, completed: !task.completed } : task);
             renderAcademicTasks();
         }
 
@@ -879,34 +690,68 @@
         // 3. WORKSPACE VIEW CONTROLLER ENGINE (Page Switcher)
         // ========================================================
         function switchActiveWorkspaceView(targetViewKey) {
-            // Hide all view content blocks
-            const views = document.querySelectorAll('.app-view');
-            views.forEach(view => {
-                view.style.display = 'none';
-            });
-
-            // Remove highlight active state from all sidebar items
-            const navItems = document.querySelectorAll('.nav-menu .nav-item');
-            navItems.forEach(item => {
-                item.classList.remove('active');
-            });
-
-            // Make the requested section container block visible
+            document.querySelectorAll('.app-view').forEach(view => view.style.display = 'none');
+            document.querySelectorAll('.nav-menu .nav-item').forEach(item => item.classList.remove('active'));
             const activeTargetView = document.getElementById(`view-${targetViewKey}`);
-            if (activeTargetView) {
-                activeTargetView.style.display = 'block';
-            }
-
-            // Highlight the corresponding sidebar item node
+            if (activeTargetView) activeTargetView.style.display = 'block';
             const activeTargetBtn = document.getElementById(`btn-${targetViewKey}`);
-            if (activeTargetBtn) {
-                activeTargetBtn.classList.add('active');
-            }
+            if (activeTargetBtn) activeTargetBtn.classList.add('active');
         }
 
-        // Initialize defaults on DOM load
+        // Initialize defaults and chart maps on DOM load
         document.addEventListener("DOMContentLoaded", () => {
             renderAcademicTasks();
+            
+            // 📊 1. WEEKLY FOCUS HOURS CHART (Bar Chart Matrix)
+            const ctxFocus = document.getElementById('weeklyFocusChart').getContext('2d');
+            new Chart(ctxFocus, {
+                type: 'bar',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Focus Minutes',
+                        data: [50, 75, 25, 100, 45, 120, 60],
+                        backgroundColor: 'rgba(99, 102, 241, 0.25)',
+                        borderColor: '#6366f1',
+                        borderWidth: 2,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { color: '#9ca3af' } },
+                        y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#9ca3af' } }
+                    }
+                }
+            });
+
+            // 🍩 2. PROJECT STACK DISTRIBUTION (Doughnut Chart)
+            const ctxDist = document.getElementById('projectDistributionChart').getContext('2d');
+            new Chart(ctxDist, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Completed', 'In Progress', 'Backlog'],
+                    datasets: [{
+                        data: [1, 2, 2],
+                        backgroundColor: ['rgba(16, 185, 129, 0.2)', 'rgba(245, 158, 11, 0.2)', 'rgba(239, 68, 68, 0.15)'],
+                        borderColor: ['#10b981', '#f59e0b', '#ef4444'],
+                        borderWidth: 1.5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: { color: '#f3f4f6', font: { family: 'Inter', size: 11 } }
+                        }
+                    }
+                }
+            });
         });
     </script>
 </body>

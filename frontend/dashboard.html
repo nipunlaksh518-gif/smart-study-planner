@@ -4,8 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Study Planner - Dashboard</title>
+    <!-- Google Fonts & Icon sets -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Component styling arrays -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
     <style>
@@ -109,7 +111,7 @@
         /* --- GLASS WIDGET MESH CARDS --- */
         .widgets-grid-mesh {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 24px;
             margin-bottom: 24px;
         }
@@ -143,12 +145,53 @@
             justify-content: center;
             gap: 12px;
         }
+        /* --- ADVANCED PROJECTS PANEL STYLES --- */
+        .project-item-row {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-button);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        .project-item-row:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+        .project-meta-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 0.5rem;
+        }
+        .tech-badge {
+            font-size: 0.75rem;
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-top: 0.8rem;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--accent-glow);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
     </style>
 </head>
 <body class="dark-theme">
 
     <div class="dashboard-layout">
         
+        <!-- SIDEBAR NAVIGATION PANEL -->
         <aside class="sidebar">
             <div class="sidebar-brand">
                 <i class="fa-solid fa-brain-circuit gradient-text" style="font-size: 1.6rem;"></i>
@@ -166,6 +209,9 @@
                     <a href="#"><i class="fa-solid fa-hourglass-half"></i> Pomodoro</a>
                 </li>
                 <li class="nav-item">
+                    <a href="#"><i class="fa-solid fa-diagram-project"></i> Projects</a>
+                </li>
+                <li class="nav-item">
                     <a href="#"><i class="fa-solid fa-graduation-cap"></i> Modules</a>
                 </li>
                 <li class="nav-item">
@@ -174,8 +220,10 @@
             </ul>
         </aside>
 
+        <!-- MAIN APPLICATION ACTIONS CONTENT CANVAS -->
         <main class="main-canvas">
             
+            <!-- TOP VIEW UTILITIES BAR -->
             <header class="top-navbar">
                 <div class="search-box-wrapper">
                     <i class="fa-solid fa-magnifying-glass"></i>
@@ -191,22 +239,47 @@
                 </div>
             </header>
 
+            <!-- ANALYTICS AND STATUS CARDS GRID -->
             <section class="widgets-grid-mesh">
                 
-                <div class="premium-glass-card">
-                    <h3 class="widget-title"><i class="fa-solid fa-circle-check" style="color: #6366f1;"></i> Academic Task Overview</h3>
-                    <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
-                        <div>
-                            <span style="font-size: 1.8rem; font-weight: 700;">12</span>
-                            <p style="font-size: 0.85rem; color: var(--text-muted);">Pending Modules</p>
+                <!-- DYNAMIC ACADEMIC PROJECTS TRACKER -->
+                <div class="premium-glass-card" style="grid-column: span 2;">
+                    <h3 class="widget-title"><i class="fa-solid fa-folder-tree" style="color: #6366f1;"></i> Active Development Projects</h3>
+                    
+                    <div class="project-item-row">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h4 style="font-size: 1rem; font-weight: 600;">Waste Tracking & Recycling Tracker Platform</h4>
+                            <span style="font-size: 0.85rem; color: #10b981; font-weight: 600;">65% Complete</span>
                         </div>
-                        <div>
-                            <span style="font-size: 1.8rem; font-weight: 700; color: #10b981;">24</span>
-                            <p style="font-size: 0.85rem; color: var(--text-muted);">Tasks Completed</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">HNDIT Core Assignment & Mapping Pipeline</p>
+                        <div class="project-meta-tags">
+                            <span class="tech-badge">WordPress</span>
+                            <span class="tech-badge">Google Maps API</span>
+                            <span class="tech-badge">MySQL</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 65%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="project-item-row">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h4 style="font-size: 1rem; font-weight: 600;">Tourism Hiking Finder Web Platform</h4>
+                            <span style="font-size: 0.85rem; color: #f59e0b; font-weight: 600;">40% Complete</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Location Mapping & Interactive Travel Finder</p>
+                        <div class="project-meta-tags">
+                            <span class="tech-badge">HTML/CSS</span>
+                            <span class="tech-badge">JavaScript</span>
+                            <span class="tech-badge">WordPress Core</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 40%; background: linear-gradient(90deg, #f59e0b, #ef4444);"></div>
                         </div>
                     </div>
                 </div>
 
+                <!-- INTEGRATED POMODORO CONTROL CARD -->
                 <div class="premium-glass-card">
                     <h3 class="widget-title"><i class="fa-solid fa-clock" style="color: #a855f7;"></i> Pomodoro Focus Block</h3>
                     <div class="timer-countdown-display" id="pomodoro-timer-display">25:00</div>
@@ -222,6 +295,7 @@
         </main>
     </div>
 
+    <!-- Wire up structural scripts -->
     <script src="js/api.js"></script>
     <script>
         // Simple client timer animation framework
@@ -230,9 +304,6 @@
         let timerIntervalRef = null;
 
         function togglePomodoroTimer() {
-            const btnIcon = document.querySelector(".timer-controls-row i");
-            const btnText = document.querySelector(".timer-controls-row span");
-            
             if (isTimerActive) {
                 clearInterval(timerIntervalRef);
                 isTimerActive = false;

@@ -550,22 +550,77 @@
             <!-- ========================================== -->
             <!-- VIEW 6: APPLICATION SETTINGS PREFERENCES  -->
             <!-- ========================================== -->
-            <div id="view-settings" class="app-view" style="display: none;">
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: start;">
-                    <div class="premium-glass-card">
-                        <h3 class="widget-title"><i class="fa-solid fa-sliders" style="color: #6b7280;"></i> Customization Hub</h3>
-                        <div style="display: flex; flex-direction: column; gap: 16px;">
-                            <div>
-                                <label style="display: block; font-size: 0.85rem; margin-bottom: 8px;">UI Interface Glow Variant</label>
-                                <select style="width: 100%; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); padding: 10px; border-radius: var(--radius-button); color: var(--text-main); outline: none;">
-                                    <option>Cosmic Indigo Neon (Default)</option>
-                                </select>
-                            </div>
-                        </div>
+           <!-- ========================================== -->
+<!-- VIEW 6: APPLICATION SETTINGS PREFERENCES  -->
+<!-- ========================================== -->
+<div id="view-settings" class="app-view" style="display: none;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: start;">
+        
+        <!-- SYSTEM PREFERENCES & CONTROLS -->
+        <div class="premium-glass-card">
+            <h3 class="widget-title"><i class="fa-solid fa-sliders" style="color: #6b7280;"></i> Customization Hub</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Configure application customization fields and accent themes.</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <!-- Theme Option -->
+                <div>
+                    <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--text-main);">UI Interface Glow Variant</label>
+                    <select style="width: 100%; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); padding: 10px; border-radius: var(--radius-button); color: var(--text-main); outline: none; font-size: 0.9rem;">
+                        <option value="cosmic-indigo">Cosmic Indigo Neon (Default)</option>
+                        <option value="emerald-cyber">Emerald Mint Architecture</option>
+                        <option value="monochrome-dark">High-Contrast Deep Charcoal</option>
+                    </select>
+                </div>
+
+                <!-- Toggle Row 1 -->
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 14px;">
+                    <div>
+                        <span style="font-size: 0.9rem; display: block;">Glass Frosted Blur Effect</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">Toggles hardware-accelerated background blur textures.</span>
                     </div>
+                    <input type="checkbox" checked style="width: 40px; height: 20px; cursor: pointer; accent-color: #6366f1;">
+                </div>
+
+                <!-- Toggle Row 2 -->
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 14px;">
+                    <div>
+                        <span style="font-size: 0.9rem; display: block;">Audio Alarm Sound Chimes</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">Triggers notification alerts when a focus countdown ends.</span>
+                    </div>
+                    <input type="checkbox" checked style="width: 40px; height: 20px; cursor: pointer; accent-color: #a855f7;">
                 </div>
             </div>
+        </div>
 
+        <!-- STORAGE & INTEGRATION PIPELINES -->
+        <div class="premium-glass-card">
+            <h3 class="widget-title"><i class="fa-solid fa-server" style="color: #6b7280;"></i> Database & Sync Matrix</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Manage underlying local arrays and connected cloud pipelines.</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div style="background: rgba(0,0,0,0.15); border: 1px solid var(--glass-border); padding: 12px; border-radius: 8px; font-size: 0.8rem;">
+                    <span style="color: var(--text-muted); display: block; margin-bottom: 4px;">Connected Repository Target</span>
+                    <code style="color: #818cf8; font-family: monospace; font-weight: 600;">origin/main (GitHub Cloud Platform)</code>
+                </div>
+
+                <div style="background: rgba(0,0,0,0.15); border: 1px solid var(--glass-border); padding: 12px; border-radius: 8px; font-size: 0.8rem;">
+                    <span style="color: var(--text-muted); display: block; margin-bottom: 4px;">Local Storage Array Status</span>
+                    <span style="color: #10b981; font-weight: 600;"><i class="fa-solid fa-circle" style="font-size: 0.6rem; vertical-align: middle; margin-right: 4px;"></i> Array Operational (Active)</span>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 6px;">
+                    <button class="premium-btn" style="flex: 1; font-size: 0.8rem; padding: 10px;" onclick="alert('Local system cache cleared.')">
+                        <i class="fa-solid fa-trash-can"></i> Clear Cache
+                    </button>
+                    <button class="premium-btn btn-primary" style="flex: 1; font-size: 0.8rem; padding: 10px;" onclick="alert('Configuration variables saved successfully.')">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Variables
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
         </main>
     </div>
 

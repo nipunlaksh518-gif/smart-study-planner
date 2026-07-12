@@ -193,34 +193,30 @@
         
         <!-- SIDEBAR NAVIGATION PANEL -->
         <aside class="sidebar">
-            <div class="sidebar-brand">
-                <i class="fa-solid fa-brain-circuit gradient-text" style="font-size: 1.6rem;"></i>
-                <span>Study<span class="gradient-text">Planner</span></span>
-            </div>
-            
             <ul class="nav-menu">
-                <li class="nav-item active">
-                    <a href="#"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <li class="nav-item active" id="btn-dashboard">
+                    <a href="#" onclick="switchActiveWorkspaceView('dashboard')"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
                 </li>
-                <li class="nav-item">
-                    <a href="#"><i class="fa-solid fa-list-check"></i> Tasks</a>
+                <li class="nav-item" id="btn-tasks">
+                    <a href="#" onclick="switchActiveWorkspaceView('tasks')"><i class="fa-solid fa-list-check"></i> Tasks</a>
                 </li>
-                <li class="nav-item">
-                    <a href="#"><i class="fa-solid fa-hourglass-half"></i> Pomodoro</a>
+                <li class="nav-item" id="btn-pomodoro">
+                    <a href="#" onclick="switchActiveWorkspaceView('pomodoro')"><i class="fa-solid fa-hourglass-half"></i> Pomodoro</a>
                 </li>
-                <li class="nav-item">
-                    <a href="#"><i class="fa-solid fa-diagram-project"></i> Projects</a>
+                <li class="nav-item" id="btn-projects">
+                    <a href="#" onclick="switchActiveWorkspaceView('projects')"><i class="fa-solid fa-diagram-project"></i> Projects</a>
                 </li>
-                <li class="nav-item">
-                    <a href="#"><i class="fa-solid fa-graduation-cap"></i> Modules</a>
+                <li class="nav-item" id="btn-modules">
+                    <a href="#" onclick="switchActiveWorkspaceView('modules')"><i class="fa-solid fa-graduation-cap"></i> Modules</a>
                 </li>
-                <li class="nav-item">
-                    <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+                <li class="nav-item" id="btn-settings">
+                    <a href="#" onclick="switchActiveWorkspaceView('settings')"><i class="fa-solid fa-gear"></i> Settings</a>
                 </li>
             </ul>
+
         </aside>
 
-        <!-- MAIN APPLICATION ACTIONS CONTENT CANVAS -->
+    <!-- MAIN APPLICATION ACTIONS CONTENT CANVAS -->
         <main class="main-canvas">
             
             <!-- TOP VIEW UTILITIES BAR -->
@@ -239,79 +235,78 @@
                 </div>
             </header>
 
-            <!-- ANALYTICS AND STATUS CARDS GRID -->
-            <section class="widgets-grid-mesh">
-                
-                <!-- DYNAMIC ACADEMIC PROJECTS TRACKER -->
-                <div class="premium-glass-card" style="grid-column: span 2;">
-                    <h3 class="widget-title"><i class="fa-solid fa-folder-tree" style="color: #6366f1;"></i> Active Development Projects</h3>
-                    
-                    <div class="project-item-row">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <h4 style="font-size: 1rem; font-weight: 600;">Waste Tracking & Recycling Tracker Platform</h4>
-                            <span style="font-size: 0.85rem; color: #10b981; font-weight: 600;">65% Complete</span>
-                        </div>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">HNDIT Core Assignment & Mapping Pipeline</p>
-                        <div class="project-meta-tags">
-                            <span class="tech-badge">WordPress</span>
-                            <span class="tech-badge">Google Maps API</span>
-                            <span class="tech-badge">MySQL</span>
-                        </div>
-                        <div class="progress-bar-container">
-                            <div class="progress-bar-fill" style="width: 65%;"></div>
-                        </div>
-                    </div>
+            <!-- ========================================== -->
+            <!-- VIEW 1: CENTRAL DASHBOARD VIEW (DEFAULT)   -->
+            <!-- ========================================== -->
+            <div id="view-dashboard" class="app-view">
+                <section class="widgets-grid-mesh">
+                    <!-- Keep your existing Dynamic Projects, Tasks Manager, and Pomodoro cards exactly here -->
+                </section>
+            </div>
 
-                    <div class="project-item-row">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <h4 style="font-size: 1rem; font-weight: 600;">Tourism Hiking Finder Web Platform</h4>
-                            <span style="font-size: 0.85rem; color: #f59e0b; font-weight: 600;">40% Complete</span>
-                        </div>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Location Mapping & Interactive Travel Finder</p>
-                        <div class="project-meta-tags">
-                            <span class="tech-badge">HTML/CSS</span>
-                            <span class="tech-badge">JavaScript</span>
-                            <span class="tech-badge">WordPress Core</span>
-                        </div>
-                        <div class="progress-bar-container">
-                            <div class="progress-bar-fill" style="width: 40%; background: linear-gradient(90deg, #f59e0b, #ef4444);"></div>
-                        </div>
-                    </div>
-                </div>
+            <!-- ========================================== -->
+            <!-- VIEW 2: FULL TASKS MANAGER MANAGEMENT PANEL-->
+            <!-- ========================================== -->
+            <div id="view-tasks" class="app-view" style="display: none;">
                 <div class="premium-glass-card">
-                    <h3 class="widget-title"><i class="fa-solid fa-circle-check" style="color: #6366f1;"></i> Academic Task Manager</h3>
-                    
-                    <div style="display: flex; gap: 10px; margin-bottom: 1.5rem;">
-                        <input type="text" id="task-input" placeholder="Enter a new academic task..." style="flex-grow: 1; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); padding: 8px 12px; border-radius: var(--radius-button); color: var(--text-main); outline: none; font-size: 0.9rem;">
-                        <button class="premium-btn btn-primary" onclick="addNewAcademicTask()" style="padding: 8px 14px; font-size: 0.85rem; white-space: nowrap;">Add Task</button>
-                    </div>
-
-                    <ul id="academic-tasks-list" style="list-style: none; display: flex; flex-direction: column; gap: 10px; max-height: 220px; overflow-y: auto; padding-right: 5px;">
-                        <!-- Tasks will inject dynamically here via JavaScript -->
-                    </ul>
+                    <h3 class="widget-title"><i class="fa-solid fa-list-check" style="color: #6366f1;"></i> Academic Backlog & Tasks Panel</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Dedicated multi-priority workflow board for assignment tracking.</p>
+                    <!-- Dedicated task manager content extension goes here -->
                 </div>
+            </div>
 
-                <!-- INTEGRATED POMODORO CONTROL CARD -->
+            <!-- ========================================== -->
+            <!-- VIEW 3: DEDICATED POMODORO WORKSPACE       -->
+            <!-- ========================================== -->
+            <div id="view-pomodoro" class="app-view" style="display: none;">
+                <div class="premium-glass-card" style="text-align: center; max-width: 500px; margin: 0 auto;">
+                    <h3 class="widget-title" style="justify-content: center;"><i class="fa-solid fa-hourglass-half" style="color: #a855f7;"></i> Focus Sanctuary</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">Block out distractions and manage deep work intervals.</p>
+                    <!-- Larger deep-work timer interface layout goes here -->
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- VIEW 4: MASTER PROJECTS REPOSITORY          -->
+            <!-- ========================================== -->
+            <div id="view-projects" class="app-view" style="display: none;">
                 <div class="premium-glass-card">
-                    <h3 class="widget-title"><i class="fa-solid fa-clock" style="color: #a855f7;"></i> Pomodoro Focus Block</h3>
-                    <div class="timer-countdown-display" id="pomodoro-timer-display">25:00</div>
-                    <div class="timer-controls-row">
-                        <button class="premium-btn btn-primary" onclick="togglePomodoroTimer()" style="padding: 8px 16px; font-size: 0.85rem;">
-                            <i class="fa-solid fa-play"></i> Start focus
-                        </button>
-                    </div>
+                    <h3 class="widget-title"><i class="fa-solid fa-diagram-project" style="color: #10b981;"></i> Software Engineering Projects</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Tracking technical architecture milestones and source control metrics.</p>
+                    <!-- Expanded projects overview goes here -->
                 </div>
+            </div>
 
-            </section>
+            <!-- ========================================== -->
+            <!-- VIEW 5: MODULES & SYLLABUS MATRIX          -->
+            <!-- ========================================== -->
+            <div id="view-modules" class="app-view" style="display: none;">
+                <div class="premium-glass-card">
+                    <h3 class="widget-title"><i class="fa-solid fa-graduation-cap" style="color: #f59e0b;"></i> Academic Modules Registry</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Coursework objectives, term examinations, and lecture benchmarks.</p>
+                    <!-- Module lists and grading targets go here -->
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- VIEW 6: APPLICATION SETTINGS PREFERENCES  -->
+            <!-- ========================================== -->
+            <div id="view-settings" class="app-view" style="display: none;">
+                <div class="premium-glass-card">
+                    <h3 class="widget-title"><i class="fa-solid fa-gear" style="color: #6b7280;"></i> Control Preferences</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Configure application customization fields and storage pipelines.</p>
+                    <!-- Custom dark/light glass toggles go here -->
+                </div>
+            </div>
 
         </main>
-    </div>
+    
+                
 
     <!-- Wire up structural scripts -->
     <script src="js/api.js"></script>
     <script>
-        // Simple client timer animation framework
-        let timerSeconds = 1500; 
+     let timerSeconds = 1500; 
         let isTimerActive = false;
         let timerIntervalRef = null;
 
@@ -341,6 +336,10 @@
                 }, 1000);
             }
         }
+
+        // ========================================================
+        // 2. DYNAMIC ACADEMIC TASK ENGINE
+        // ========================================================
         let academicTasks = [
             { id: 1, title: "Configure Google Maps API for Recycling Tracker", completed: false },
             { id: 2, title: "Draft database schema for Hiking Finder platform", completed: true },
@@ -349,7 +348,9 @@
 
         function renderAcademicTasks() {
             const taskListContainer = document.getElementById("academic-tasks-list");
-            taskListContainer.innerHTML = ""; // Clear existing elements
+            if (!taskListContainer) return; // Guard clause if card element isn't in view
+            
+            taskListContainer.innerHTML = ""; 
 
             if (academicTasks.length === 0) {
                 taskListContainer.innerHTML = `<li style="color: var(--text-muted); font-size: 0.85rem; text-align: center; margin-top: 1rem;">No tasks assigned. Add one above!</li>`;
@@ -384,8 +385,9 @@
 
         function addNewAcademicTask() {
             const taskInput = document.getElementById("task-input");
-            const taskTitle = taskInput.value.trim();
+            if (!taskInput) return;
             
+            const taskTitle = taskInput.value.trim();
             if (!taskTitle) return;
 
             const newTask = {
@@ -414,9 +416,40 @@
             renderAcademicTasks();
         }
 
+        // ========================================================
+        // 3. WORKSPACE VIEW CONTROLLER ENGINE (Page Switcher)
+        // ========================================================
+        function switchActiveWorkspaceView(targetViewKey) {
+            // Hide all view content blocks
+            const views = document.querySelectorAll('.app-view');
+            views.forEach(view => {
+                view.style.display = 'none';
+            });
+
+            // Remove highlight active state from all sidebar items
+            const navItems = document.querySelectorAll('.nav-menu .nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Make the requested section container block visible
+            const activeTargetView = document.getElementById(`view-${targetViewKey}`);
+            if (activeTargetView) {
+                activeTargetView.style.display = 'block';
+            }
+
+            // Highlight the corresponding sidebar item node
+            const activeTargetBtn = document.getElementById(`btn-${targetViewKey}`);
+            if (activeTargetBtn) {
+                activeTargetBtn.classList.add('active');
+            }
+        }
+
+        // Initialize defaults on DOM load
         document.addEventListener("DOMContentLoaded", () => {
             renderAcademicTasks();
         });
+        
     </script>
 </body>
 </html>
